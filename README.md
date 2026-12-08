@@ -4,8 +4,38 @@ for AEM
 > **Test Repository**: This is a test repository for demonstration purposes.
 
 ## Environments
-- Preview: https://main--{repo}--{owner}.aem.page/
-- Live: https://main--{repo}--{owner}.aem.live/
+- Preview: https://main--frescopa26--sirgil2009.aem.page/
+- Live: https://main--frescopa26--sirgil2009.aem.live/
+
+## Initialize this fork's DA content
+
+This fork uses its own DA site at <https://da.live/#/sirgil2009/frescopa26>.
+The AEM content source is `https://content.da.live/sirgil2009/frescopa26/`
+with type `markup`, configured through the
+[AEM Configuration Service](https://www.aem.live/docs/config-service-setup).
+Do not add `fstab.yaml` to override a site already using that service.
+
+Forking GitHub copies code, not DA content. A setup created with `no-content`
+returns `404` at `/` until an `index` page has been authored and previewed.
+The starter HTML in this repository supplies a minimal homepage and the
+fragments expected by the existing header and footer:
+
+| Repository template | DA source path | Preview path |
+|---------------------|----------------|--------------|
+| `content/index.plain.html` | `/index.html` | `/` |
+| `content/fragments/nav.plain.html` | `/fragments/nav.html` | `/fragments/nav` |
+| `content/fragments/footer.plain.html` | `/fragments/footer.html` | `/fragments/footer` |
+
+Import the templates into those DA paths, or author equivalent pages in the
+DA editor. Preview the two fragments, then preview `index`. Preview updates
+`.aem.page`; publishing is a separate action that updates `.aem.live`.
+Files committed under `content/` are templates, not automatically previewed
+CMS pages. Never overwrite existing authored pages when initializing a site.
+
+If `/` still returns `failed to load /index.md from content-bus: 404`, check
+the configured content source and the index page's preview status. Changing
+frontend JavaScript or committing an `index.html` to GitHub does not populate
+the content bus.
 
 ## Documentation
 
