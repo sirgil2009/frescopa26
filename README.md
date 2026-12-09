@@ -191,26 +191,37 @@ entry point directly, as the contextual experimentation wrapper does. The curren
 DA page, DA session token, and supplied IMS organization ID are passed via
 `#ue-data`; tokens are not stored or placed in query strings.
 
+**This wrapper explicitly runs in mock-data demo mode** (`useMockData: true`
+in `#ue-data`) while retaining the production-hosted UI and current DA page.
+A persistent banner and the launch button label identify the demo; activities
+and audiences come from the MFE's built-in mock provider, not live Adobe Target
+data. Contextual experimentation is unchanged.
+
 After deploying the current code branch, add this row to the site's DA `library`
-sheet at <https://da.live/config#/sudo-buddy/frescopa26>, preserving existing rows:
+sheet at <https://da.live/config#/sirgil2009/frescopa26>, preserving existing rows:
 
 | title | path |
 |-------|------|
 | Offer Management | /tools/plugins/offer-management/offer-management.html |
 
-Open `https://da.live/canvas?ref=garage-week#/sudo-buddy/frescopa26/index`,
-select **Offer Management**, enter an entitled Adobe IMS organization ID, and
-choose **Open offer management**. For another branch, replace `garage-week`
+Open `https://da.live/canvas?ref=garage-week#/sirgil2009/frescopa26/index`,
+select **Offer Management**, enter your Adobe IMS organization ID, and
+choose **Open offer management demo**. For another branch, replace `garage-week`
 with that deployed branch. Local wrapper development uses the same `ref=local`
 library setting and `aem up` setup described above.
 
 This is a UI-loading adapter, not a Universal Editor host implementation.
 Selection, highlighting, content preview, and simulation messages are not relayed
 to the DA canvas. Unlike experimentation, loading this panel does not require the
-experimentation runtime or a preview BroadcastChannel. The MFE's authenticated
-backend operations also require compatible AEM services; a DA preview URL does
-not provide Universal Editor's AEM author servlets. Verify production
-authentication and required backend capabilities in the target environment.
+experimentation runtime or a preview BroadcastChannel.
+
+Without explicit mock mode, the MFE derives its backend from the page URL and
+requests `/index.pageactivities.json` and `/index.pageaudiences.json`. DA preview
+does not provide these AEM author servlets: it returns empty 404 responses, which
+produce the MFE's `Unexpected end of JSON input` error. Demo mode selects the
+mock provider instead; it does not hide failed live requests or return fake
+success responses. Live data requires a separate compatible backend integration,
+not just removing the demo banner or changing the JSON parser.
 
 ### Plugin validation
 

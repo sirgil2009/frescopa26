@@ -12,6 +12,6 @@ export function rememberImsOrganization(input) {
 export function getMfeUrl(context) {
   return createMfeUrl(
     '/solutions/OneAdobe-aem-offer-management-mfe/static-assets/resources/ue.html',
-    context,
+    { ...context, useMockData: true },
   );
 }
