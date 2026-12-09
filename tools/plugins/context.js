@@ -38,7 +38,7 @@ export function getPageContext(context) {
 }
 
 export function getMfeUrl(resourcePath, {
-  pageUrl, origin, token, imsOrg,
+  pageUrl, origin, token, imsOrg, useMockData,
 }) {
   if (!token || !IMS_ORG_PATTERN.test(imsOrg)) {
     throw new Error('Sign in to DA and supply a valid Adobe IMS organization ID.');
@@ -54,6 +54,7 @@ export function getMfeUrl(resourcePath, {
     colorScheme: 'light',
     locale: 'en-US',
   };
+  if (useMockData !== undefined) data.useMockData = useMockData;
   const bytes = new TextEncoder().encode(JSON.stringify(data));
   url.hash = `ue-data=${encodeURIComponent(btoa(String.fromCharCode(...bytes)))}`;
   return url.href;

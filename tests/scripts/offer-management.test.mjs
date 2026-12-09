@@ -10,7 +10,7 @@ import {
   rememberImsOrganization as rememberExperimentationOrganization,
 } from '../../tools/plugins/contextual-experimentation/context.js';
 
-test('offer management loads the production UI with the current DA branch and credentials in its fragment', () => {
+test('offer management explicitly selects mock data in the production-hosted UI without changing the DA page', () => {
   const page = getPageContext({
     org: 'sudo-buddy', repo: 'frescopa26', branch: 'garage-week', path: '/offers?test=1#section',
   });
@@ -35,6 +35,7 @@ test('offer management loads the production UI with the current DA branch and cr
     imsOrg: '123ABC@AdobeOrg',
     colorScheme: 'light',
     locale: 'en-US',
+    useMockData: true,
   });
 });
 
